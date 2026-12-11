@@ -1,0 +1,27 @@
+{
+  "mysql_version": "8.0.30",
+  "test_environment": "isolated localhost test instance; application database untouched",
+  "schema": "hotel_design_test_e706eed1a2d5",
+  "tables": 59,
+  "foreign_keys": 125,
+  "check_constraints": 79,
+  "passed_count": 15,
+  "passed": [
+    "all_59_tables_created_with_foreign_keys_and_checks",
+    "overlapping_room_booking_rejected_by_primary_key",
+    "maintenance_conflicting_with_booking_rejected",
+    "claim_cannot_have_booking_and_block_owners",
+    "zero_night_booking_rejected",
+    "inconsistent_nightly_discount_rejected",
+    "refund_without_original_payment_rejected",
+    "review_cannot_claim_another_customers_booking",
+    "out_of_range_review_rejected",
+    "two_concurrent_holds_only_one_wins_last_room",
+    "inventory_capacity_check_blocks_overselling_even_without_conditional_update",
+    "duplicate_payment_retry_key_rejected",
+    "charge_cannot_point_to_a_room_from_another_booking",
+    "deposit_multiple_payments_and_partial_refund_balance_is_correct",
+    "all_12_report_queries_execute_without_sql_errors"
+  ],
+  "scope": "DDL, key constraints, one inventory concurrency scenario, balance arithmetic and query execution. Not a complete application integration test."
+}

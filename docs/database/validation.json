@@ -1,0 +1,7 @@
+{
+  "parser": "@dbml/core 11.0.1 / dbmlv2",
+  "tables": 59,
+  "foreign_keys": 125,
+  "checks": 79,
+  "mysql_export": "OK"
+}

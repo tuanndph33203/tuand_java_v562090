@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" th:lang="${currentLang}" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(pageTitle, content, pageScripts)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' - ' + (${appName} ?: #{admin.app.defaultName})">Dashboard - Mazer Admin</title>
+
+    <link rel="shortcut icon" th:href="@{/admin/assets/static/images/logo/favicon.svg}" type="image/x-icon">
+    <link rel="shortcut icon" th:href="@{/admin/assets/static/images/logo/favicon.png}" type="image/png">
+
+    <link rel="stylesheet" th:href="@{/admin/assets/compiled/css/app.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/compiled/css/app-dark.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/compiled/css/iconly.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-identity.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-hotel.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-pricing.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-navigation.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-booking-desk.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-receptionist.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-stays.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-cashier.css}">
+    <link rel="stylesheet" th:href="@{/admin/assets/static/css/cms-typography.css}">
+    <meta name="csrf-token" th:if="${_csrf != null}" th:content="${_csrf.token}">
+    <meta name="csrf-header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
+</head>
+
+<body>
+<script th:src="@{/admin/assets/static/js/initTheme.js}"></script>
+<div id="app">
+    <div id="sidebar" th:replace="~{admin/fragments/sidebar :: sidebar}"></div>
+
+    <div id="main" class="layout-navbar navbar-fixed">
+        <header th:replace="~{admin/fragments/header :: header}"></header>
+
+        <div id="main-content">
+            <div class="flex-grow-1">
+                <div th:if="${successMessage}" class="alert alert-light-success color-success alert-dismissible show fade">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${successMessage}">Operation successful</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div th:if="${errorMessage}" class="alert alert-light-danger color-danger alert-dismissible show fade">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    <span th:text="${errorMessage}">An error occurred</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <th:block th:replace="${content}"/>
+            </div>
+
+            <footer th:replace="~{admin/fragments/footer :: footer}"></footer>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/admin/assets/static/js/components/dark.js}"></script>
+<script th:src="@{/admin/assets/compiled/js/app.js}"></script>
+<script th:src="@{/admin/assets/static/js/admin-custom.js}"></script>
+<div th:replace="~{admin/fragments/booking-desk :: availability}"></div>
+<script th:src="@{/admin/assets/static/js/cms-navigation.js}"></script>
+<script th:src="@{/admin/assets/static/js/cms-booking-availability.js}"></script>
+<div th:replace="~{admin/fragments/stay-workflow :: dialogs}"></div>
+<script th:src="@{/admin/assets/static/js/cms-stays.js}"></script>
+<div th:replace="~{admin/fragments/cashier :: dialog}"></div>
+<script th:src="@{/admin/assets/static/js/cms-cashier.js}"></script>
+<script th:src="@{/admin/assets/static/js/cms-notifications.js}"></script>
+<script th:src="@{/admin/assets/static/js/cms-identity.js}"></script>
+<div hidden><span th:each="t:${ {'QUIET_ROOM','HIGH_FLOOR','LOW_FLOOR','NON_SMOKING','CONNECTING_ROOM','LATE_ARRIVAL','EARLY_CHECKIN','LATE_CHECKOUT','BABY_COT','SOFT_PILLOWS','IRON'}}" th:data-care-tag="${t}" th:text="#{${'care.tag.'+t}}"></span></div>
+<script th:src="@{/admin/assets/static/js/cms-guest-care.js}"></script>
+<th:block th:if="${pageScripts != null}" th:replace="${pageScripts}"/>
+</body>
+</html>

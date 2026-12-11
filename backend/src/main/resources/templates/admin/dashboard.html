@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layouts/main :: layout(#{admin.nav.dashboard}, ~{::#dashboard-page}, ~{::#dashboard-scripts})}">
+<body>
+<div id="dashboard-page">
+    <div class="page-heading">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h3 class="mb-1" th:text="#{admin.dashboard.title}">System Overview</h3>
+                <p class="text-subtitle text-muted mb-0" th:text="#{admin.dashboard.subtitle}">
+                    Core RBAC, Authentication &amp; User Management metrics
+                </p>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/admin/users}" class="btn btn-outline-primary">
+                    <i class="bi bi-people me-1"></i> <span th:text="#{admin.dashboard.manageUsers}">Manage Users</span>
+                </a>
+                <a th:href="@{/admin/users/create}" class="btn btn-primary">
+                    <i class="bi bi-person-plus-fill me-1"></i> <span th:text="#{admin.dashboard.createUser}">Create User</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <section class="row">
+            <div class="col-12 col-lg-9">
+                <div class="row">
+                    <div class="col-6 col-lg-3 col-md-6">
+                        <div class="card">
+                            <div class="card-body px-4 py-4-5">
+                                <div class="row">
+                                    <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
+                                        <div class="stats-icon purple mb-2">
+                                            <i class="iconly-boldProfile"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
+                                        <h6 class="text-muted font-semibold" th:text="#{admin.dashboard.totalAccounts}">Total Accounts</h6>
+                                        <h6 class="font-extrabold mb-0" th:text="${totalUsers}">0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3 col-md-6">
+                        <div class="card">
+                            <div class="card-body px-4 py-4-5">
+                                <div class="row">
+                                    <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
+                                        <div class="stats-icon green mb-2">
+                                            <i class="iconly-boldAdd-User"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
+                                        <h6 class="text-muted font-semibold" th:text="#{admin.dashboard.activeAccounts}">Active Accounts</h6>
+                                        <h6 class="font-extrabold mb-0" th:text="${activeUsers}">0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3 col-md-6">
+                        <div class="card">
+                            <div class="card-body px-4 py-4-5">
+                                <div class="row">
+                                    <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
+                                        <div class="stats-icon red mb-2">
+                                            <i class="iconly-boldShow"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
+                                        <h6 class="text-muted font-semibold" th:text="#{admin.dashboard.inactiveAccounts}">Inactive / Locked</h6>
+                                        <h6 class="font-extrabold mb-0" th:text="${inactiveUsers}">0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-3 col-md-6">
+                        <div class="card">
+                            <div class="card-body px-4 py-4-5">
+                                <div class="row">
+                                    <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
+                                        <div class="stats-icon blue mb-2">
+                                            <i class="iconly-boldBookmark"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8 col-lg-12 col-xl-12 col-xxl-7">
+                                        <h6 class="text-muted font-semibold" th:text="#{admin.dashboard.systemRoles}">System Roles</h6>
+                                        <h6 class="font-extrabold mb-0" th:text="${totalRoles}">0</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0" th:text="#{admin.dashboard.recentAccounts}">Recently Created Accounts</h4>
+                                <a th:href="@{/admin/users}" class="btn btn-sm btn-light-primary"
+                                   th:text="#{admin.dashboard.viewAllUsers}">View All Users</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-lg align-middle mb-0">
+                                        <thead>
+                                        <tr>
+                                            <th th:text="#{admin.table.user}">User</th>
+                                            <th th:text="#{admin.table.email}">Email</th>
+                                            <th th:text="#{admin.table.roles}">Roles</th>
+                                            <th th:text="#{admin.table.status}">Status</th>
+                                            <th th:text="#{admin.table.created}">Created (UTC)</th>
+                                            <th class="text-end" th:text="#{admin.table.actions}">Action</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr th:if="${#lists.isEmpty(recentUsers)}">
+                                            <td colspan="6" class="text-center text-muted py-4"
+                                                th:text="#{admin.dashboard.noUsers}">
+                                                No user accounts found.
+                                            </td>
+                                        </tr>
+                                        <tr th:each="u : ${recentUsers}">
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar avatar-md">
+                                                        <img th:src="@{/admin/assets/static/images/faces/2.jpg}" alt="Avatar">
+                                                    </div>
+                                                    <div class="ms-3">
+                                                        <p class="font-bold mb-0" th:text="${u.fullName}">Name</p>
+                                                        <small class="text-muted" th:text="'#' + ${u.id}">#1</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td th:text="${u.email}">user@example.com</td>
+                                            <td>
+                                                <span th:each="r : ${u.roles}"
+                                                      class="badge bg-light-primary me-1"
+                                                      th:text="${r}">USER</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge"
+                                                      th:classappend="${u.status.name() == 'ACTIVE'} ? 'bg-light-success' : (${u.status.name() == 'LOCKED'} ? 'bg-light-danger' : 'bg-light-secondary')"
+                                                      th:text="#{${'admin.status.' + u.status.name()}}">ACTIVE</span>
+                                            </td>
+                                            <td class="text-muted small" th:text="${@dateFmt.utc(u.createdAt)}">2026-11-02</td>
+                                            <td class="text-end">
+                                                <a th:href="@{/admin/users/{id}/edit(id=${u.id})}"
+                                                   class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-pencil-square"></i> <span th:text="#{admin.btn.edit}">Edit</span>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-3">
+                <div class="card">
+                    <div class="card-body py-4 px-4">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar avatar-xl">
+                                <img th:src="@{/admin/assets/static/images/faces/1.jpg}" alt="Admin">
+                            </div>
+                            <div class="ms-3 name overflow-hidden">
+                                <h5 class="font-bold text-truncate mb-1"
+                                    th:text="${currentAdminName} ?: 'Administrator'">Administrator</h5>
+                                <h6 class="text-muted text-truncate mb-0"
+                                    th:text="${currentAdminEmail} ?: 'admin@example.com'">admin@example.com</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4 th:text="#{admin.dashboard.accountRatio}">Account Status Ratio</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="chart-visitors-profile"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4 th:text="#{admin.dashboard.quickNav}">Quick Navigation</h4>
+                    </div>
+                    <div class="card-content pb-4 px-4 d-grid gap-2">
+                        <a th:href="@{/admin/roles}" class="btn btn-outline-primary text-start">
+                            <i class="bi bi-shield-lock me-2"></i> <span th:text="#{admin.dashboard.viewRoles}">View System Roles</span>
+                        </a>
+                        <a th:href="@{/swagger-ui.html}" target="_blank" rel="noopener"
+                           class="btn btn-light-secondary text-start">
+                            <i class="bi bi-file-earmark-code me-2"></i> <span th:text="#{admin.dashboard.openApiDocs}">REST OpenAPI Docs</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<th:block id="dashboard-scripts">
+    <script th:src="@{/admin/assets/extensions/apexcharts/apexcharts.min.js}"></script>
+    <script th:inline="javascript">
+        document.addEventListener("DOMContentLoaded", function () {
+            const chartEl = document.getElementById("chart-visitors-profile");
+            if (!chartEl || typeof ApexCharts === "undefined") {
+                return;
+            }
+            const activeCount = /*[[${activeUsers}]]*/ 0;
+            const inactiveCount = /*[[${inactiveUsers}]]*/ 0;
+            const hasData = (activeCount + inactiveCount) > 0;
+            const labelActive = /*[[#{admin.dashboard.chart.active}]]*/ "Active";
+            const labelInactive = /*[[#{admin.dashboard.chart.inactive}]]*/ "Inactive / Locked";
+
+            const optionsVisitorsProfile = {
+                series: hasData ? [activeCount, inactiveCount] : [1, 0],
+                labels: [labelActive, labelInactive],
+                colors: ["#435ebe", "#55c6e8"],
+                chart: {
+                    type: "donut",
+                    fontFamily: getComputedStyle(document.body).fontFamily,
+                    width: "100%",
+                    height: "300px"
+                },
+                legend: {
+                    position: "bottom"
+                },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            size: "35%"
+                        }
+                    }
+                }
+            };
+
+            const chartVisitorsProfile = new ApexCharts(chartEl, optionsVisitorsProfile);
+            chartVisitorsProfile.render();
+        });
+    </script>
+</th:block>
+</body>
+</html>

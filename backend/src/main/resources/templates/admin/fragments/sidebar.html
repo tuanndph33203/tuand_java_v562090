@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div id="sidebar" th:fragment="sidebar">
+    <div class="sidebar-wrapper active">
+        <div class="sidebar-header position-relative">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="logo">
+                    <a th:href="@{/admin}" class="d-flex align-items-center text-decoration-none">
+                        <img th:if="${hotelLogo}" th:src="${hotelLogo}" th:alt="${appName}" style="max-width:150px;max-height:42px;object-fit:contain" referrerpolicy="no-referrer"><span th:unless="${hotelLogo}" class="hotel-brand" style="font-size:1.1rem;line-height:1.25;max-width:145px;overflow-wrap:anywhere" th:text="${appName}"></span>
+                    </a>
+                </div>
+                <div class="theme-toggle d-flex gap-2 align-items-center mt-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
+                         class="iconify iconify--system-uicons" width="20" height="20"
+                         preserveAspectRatio="xMidYMid meet" viewBox="0 0 21 21">
+                        <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round"
+                           stroke-linejoin="round">
+                            <path d="M10.5 14.5c2.219 0 4-1.763 4-3.982a4.003 4.003 0 0 0-4-4.018c-2.219 0-4 1.781-4 4c0 2.219 1.781 4 4 4zM4.136 4.136L5.55 5.55m9.9 9.9l1.414 1.414M1.5 10.5h2m14 0h2M4.135 16.863L5.55 15.45m9.899-9.9l1.414-1.415M10.5 19.5v-2m0-14v-2"
+                                  opacity=".3"></path>
+                            <g transform="translate(-210 -1)">
+                                <path d="M220.5 2.5v2m6.5.5l-1.5 1.5"></path>
+                                <circle cx="220.5" cy="11.5" r="4"></circle>
+                                <path d="m214 5l1.5 1.5m5 14v-2m6.5-.5l-1.5-1.5M214 18l1.5-1.5m-4-5h2m14 0h2"></path>
+                            </g>
+                        </g>
+                    </svg>
+                    <div class="form-check form-switch fs-6">
+                        <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer">
+                        <label class="form-check-label" for="toggle-dark"></label>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
+                         class="iconify iconify--mdi" width="20" height="20"
+                         preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                              d="m17.75 4.09l-2.53 1.94l.91 3.06l-2.63-1.81l-2.63 1.81l.91-3.06l-2.53-1.94L12.44 4l1.06-3l1.06 3l3.19.09m3.5 6.91l-1.64 1.25l.59 1.98l-1.7-1.17l-1.7 1.17l.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95l2.06.05m-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85c-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14c.4-.4.82-.76 1.27-1.08c.75-.53 1.93.36 1.85 1.19c-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82c-2.81 3.14-2.7 7.96.31 10.98c3.02 3.01 7.84 3.12 10.98.31Z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="sidebar-toggler x">
+                    <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu" aria-label="CMS" th:with="p=${currentPath ?: ''}">
+            <ul class="menu">
+                <li class="cms-nav-item" sec:authorize="hasRole('ADMIN')">
+                    <a class="cms-nav-link" th:href="@{/admin}" th:classappend="${p == '/admin'} ? 'active'"
+                       th:attr="aria-current=${p == '/admin' ? 'page' : null}">
+                        <i class="bi bi-grid-fill" aria-hidden="true"></i><span th:text="#{admin.nav.dashboard}"></span>
+                    </a>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasAnyAuthority('booking.read.any','report.shift')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="reception" th:open="${p.startsWith('/admin/receptionist') or p.startsWith('/admin/maintenance')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-reception-4" aria-hidden="true"></i><span th:text="#{reception.title}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('booking.read.any','report.shift')">
+                                <a class="cms-nav-link" th:href="@{/admin/receptionist}" th:classappend="${p == '/admin/receptionist'} ? 'active'"
+                                   th:attr="aria-current=${p == '/admin/receptionist' ? 'page' : null}" >
+                                    <i class="bi bi-speedometer2" aria-hidden="true"></i><span th:text="#{reception.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('booking.read.any')"><a class="cms-nav-link" th:href="@{/admin/receptionist/stays}" th:classappend="${p == '/admin/receptionist/stays'} ? 'active'"><i class="bi bi-door-open" aria-hidden="true"></i><span th:text="#{stay.title}"></span></a></li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('booking.read.any')"><a class="cms-nav-link" th:href="@{/admin/receptionist/cashier}" th:classappend="${p == '/admin/receptionist/cashier'} ? 'active'"><i class="bi bi-cash-stack" aria-hidden="true"></i><span th:text="#{cashier.title}"></span></a></li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.read')"><a class="cms-nav-link" th:href="@{/admin/rooms/grid}"><i class="bi bi-grid-3x3-gap"></i><span th:text="#{hotel.grid.title}"></span></a></li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('support.manage')"><a class="cms-nav-link" th:href="@{/admin/receptionist/support}" th:classappend="${p.startsWith('/admin/receptionist/support')} ? 'active'"><i class="bi bi-chat-square-text" aria-hidden="true"></i><span th:text="#{support.title}"></span></a></li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('housekeeping.manage')"><a class="cms-nav-link" th:href="@{/admin/receptionist/housekeeping}" th:classappend="${p.startsWith('/admin/receptionist/housekeeping')}?'active'"><i class="bi bi-check2-square"></i><span th:text="#{care.housekeeping}"></span></a></li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('maintenance.manage')"><a class="cms-nav-link" th:href="@{/admin/maintenance}" th:classappend="${p.startsWith('/admin/maintenance')}?'active'"><i class="bi bi-tools"></i><span th:text="#{care.maintenance}"></span></a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasAnyAuthority('account.manage','customer.read','audit.read','profile.manage.own','role.manage')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="identity" th:open="${p.startsWith('/admin/users') and p != '/admin/users/create' or p == '/admin/users/create' or p.startsWith('/admin/employees') or p.startsWith('/admin/customers') or p.startsWith('/admin/roles') or p.startsWith('/admin/audit-logs') or p.startsWith('/admin/profile/password')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-person-lock" aria-hidden="true"></i><span th:text="#{admin.sidebar.identityAccess}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN') and hasAuthority('account.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/users}" th:classappend="${p.startsWith('/admin/users') and p != '/admin/users/create'} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/users') and p != '/admin/users/create') ? 'page' : null}" >
+                                    <i class="bi bi-people-fill" aria-hidden="true"></i><span th:text="#{admin.nav.allUsers}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN') and hasAuthority('account.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/users/create}" th:classappend="${p == '/admin/users/create'} ? 'active'"
+                                   th:attr="aria-current=${(p == '/admin/users/create') ? 'page' : null}" >
+                                    <i class="bi bi-person-plus" aria-hidden="true"></i><span th:text="#{admin.nav.createUser}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('account.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/employees}" th:classappend="${p.startsWith('/admin/employees')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/employees')) ? 'page' : null}" >
+                                    <i class="bi bi-person-badge" aria-hidden="true"></i><span th:text="#{cms.employees.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('customer.read')">
+                                <a class="cms-nav-link" th:href="@{/admin/customers}" th:classappend="${p.startsWith('/admin/customers')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/customers')) ? 'page' : null}" >
+                                    <i class="bi bi-people" aria-hidden="true"></i><span th:text="#{cms.customers.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN') and hasAuthority('role.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/roles}" th:classappend="${p.startsWith('/admin/roles')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/roles')) ? 'page' : null}" >
+                                    <i class="bi bi-shield-lock" aria-hidden="true"></i><span th:text="#{admin.nav.roles}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('audit.read')">
+                                <a class="cms-nav-link" th:href="@{/admin/audit-logs}" th:classappend="${p.startsWith('/admin/audit-logs')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/audit-logs')) ? 'page' : null}" >
+                                    <i class="bi bi-clock-history" aria-hidden="true"></i><span th:text="#{cms.audit.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('profile.manage.own')">
+                                <a class="cms-nav-link" th:href="@{/admin/profile/password}" th:classappend="${p.startsWith('/admin/profile/password')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/profile/password')) ? 'page' : null}" >
+                                    <i class="bi bi-key" aria-hidden="true"></i><span th:text="#{cms.changePassword}"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasAnyAuthority('hotel.manage','room.read','room.manage','room.block.manage')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="hotel" th:open="${p.startsWith('/admin/hotel') or p.startsWith('/admin/floors') or p.startsWith('/admin/amenities') or p.startsWith('/admin/room-types') or p.startsWith('/admin/rooms') and !p.startsWith('/admin/rooms/grid') or p.startsWith('/admin/rooms/grid') or p.startsWith('/admin/room-blocks')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-building" aria-hidden="true"></i><span th:text="#{hotel.nav.title}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('hotel.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/hotel}" th:classappend="${p.startsWith('/admin/hotel')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/hotel')) ? 'page' : null}" >
+                                    <i class="bi bi-building-gear" aria-hidden="true"></i><span th:text="#{hotel.settings.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/floors}" th:classappend="${p.startsWith('/admin/floors')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/floors')) ? 'page' : null}" >
+                                    <i class="bi bi-layers" aria-hidden="true"></i><span th:text="#{hotel.floors.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/amenities}" th:classappend="${p.startsWith('/admin/amenities')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/amenities')) ? 'page' : null}" >
+                                    <i class="bi bi-stars" aria-hidden="true"></i><span th:text="#{hotel.amenities.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/room-types}" th:classappend="${p.startsWith('/admin/room-types')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/room-types')) ? 'page' : null}" >
+                                    <i class="bi bi-collection" aria-hidden="true"></i><span th:text="#{hotel.types.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.read')">
+                                <a class="cms-nav-link" th:href="@{/admin/rooms}" th:classappend="${p.startsWith('/admin/rooms') and !p.startsWith('/admin/rooms/grid')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/rooms') and !p.startsWith('/admin/rooms/grid')) ? 'page' : null}" >
+                                    <i class="bi bi-door-open" aria-hidden="true"></i><span th:text="#{hotel.rooms.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.read')">
+                                <a class="cms-nav-link" th:href="@{/admin/rooms/grid}" th:classappend="${p.startsWith('/admin/rooms/grid')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/rooms/grid')) ? 'page' : null}" >
+                                    <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span th:text="#{hotel.grid.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('room.block.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/room-blocks}" th:classappend="${p.startsWith('/admin/room-blocks')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/room-blocks')) ? 'page' : null}" >
+                                    <i class="bi bi-tools" aria-hidden="true"></i><span th:text="#{hotel.block.title}"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasAnyAuthority('pricing.manage','voucher.manage','policy.manage','room.read','booking.create')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="pricing" th:open="${p.startsWith('/admin/pricing') and !p.startsWith('/admin/pricing/simulator') or p.startsWith('/admin/pricing/simulator') or p.startsWith('/admin/vouchers') or p.startsWith('/admin/policies')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-tags" aria-hidden="true"></i><span th:text="#{price.nav}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('pricing.manage','room.read')">
+                                <a class="cms-nav-link" th:href="@{/admin/pricing}" th:classappend="${p.startsWith('/admin/pricing') and !p.startsWith('/admin/pricing/simulator')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/pricing') and !p.startsWith('/admin/pricing/simulator')) ? 'page' : null}" >
+                                    <i class="bi bi-calendar3" aria-hidden="true"></i><span th:text="#{price.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('pricing.manage','booking.create')">
+                                <a class="cms-nav-link" th:href="@{/admin/pricing/simulator}" th:classappend="${p.startsWith('/admin/pricing/simulator')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/pricing/simulator')) ? 'page' : null}" >
+                                    <i class="bi bi-calculator" aria-hidden="true"></i><span th:text="#{price.simulator.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('voucher.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/vouchers}" th:classappend="${p.startsWith('/admin/vouchers')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/vouchers')) ? 'page' : null}" >
+                                    <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span th:text="#{price.vouchers.title}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('policy.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/policies}" th:classappend="${p.startsWith('/admin/policies')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/policies')) ? 'page' : null}" >
+                                    <i class="bi bi-shield-check" aria-hidden="true"></i><span th:text="#{price.policies.title}"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasRole('ADMIN') or hasAnyAuthority('booking.read.any','booking.cancel.any','service.read','service.manage','payment.collect','payment.refund','invoice.manage')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="operations" th:open="${p.startsWith('/admin/bookings') and !p.startsWith('/admin/bookings/calendar') or p.startsWith('/admin/bookings/calendar') or p.startsWith('/admin/cancellations') or p.startsWith('/admin/services') or p.startsWith('/admin/service-categories') or p.startsWith('/admin/payments') or p.startsWith('/admin/debts') or p.startsWith('/admin/invoices') or p.startsWith('/admin/inventory/reconcile')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span th:text="#{ops.workspace}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('booking.read.any')">
+                                <a class="cms-nav-link" th:href="@{/admin/bookings}" th:classappend="${p.startsWith('/admin/bookings') and !p.startsWith('/admin/bookings/calendar')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/bookings') and !p.startsWith('/admin/bookings/calendar')) ? 'page' : null}" >
+                                    <i class="bi bi-journal-bookmark" aria-hidden="true"></i><span th:text="#{ops.bookings}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('booking.read.any')">
+                                <a class="cms-nav-link" th:href="@{/admin/bookings/calendar}" th:classappend="${p.startsWith('/admin/bookings/calendar')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/bookings/calendar')) ? 'page' : null}" >
+                                    <i class="bi bi-calendar-week" aria-hidden="true"></i><span th:text="#{ops.calendar}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('booking.cancel.any')">
+                                <a class="cms-nav-link" th:href="@{/admin/cancellations}" th:classappend="${p.startsWith('/admin/cancellations')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/cancellations')) ? 'page' : null}" >
+                                    <i class="bi bi-calendar-x" aria-hidden="true"></i><span th:text="#{ops.cancellations}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('service.read','service.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/services}" th:classappend="${p.startsWith('/admin/services') or p.startsWith('/admin/service-categories')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/services') or p.startsWith('/admin/service-categories')) ? 'page' : null}" >
+                                    <i class="bi bi-cup-hot" aria-hidden="true"></i><span th:text="#{ops.services}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('payment.collect','payment.refund')">
+                                <a class="cms-nav-link" th:href="@{/admin/payments}" th:classappend="${p.startsWith('/admin/payments')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/payments')) ? 'page' : null}" >
+                                    <i class="bi bi-wallet2" aria-hidden="true"></i><span th:text="#{ops.payments}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAnyAuthority('payment.collect','payment.refund')">
+                                <a class="cms-nav-link" th:href="@{/admin/debts}" th:classappend="${p.startsWith('/admin/debts')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/debts')) ? 'page' : null}" >
+                                    <i class="bi bi-receipt" aria-hidden="true"></i><span th:text="#{ops.debts}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasAuthority('invoice.manage')">
+                                <a class="cms-nav-link" th:href="@{/admin/invoices}" th:classappend="${p.startsWith('/admin/invoices')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/invoices')) ? 'page' : null}" >
+                                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i><span th:text="#{ops.invoices}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a class="cms-nav-link" th:href="@{/admin/inventory/reconcile}" th:classappend="${p.startsWith('/admin/inventory/reconcile')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/admin/inventory/reconcile')) ? 'page' : null}" >
+                                    <i class="bi bi-clipboard-check" aria-hidden="true"></i><span th:text="#{ops.reconcile}"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+                <li class="cms-nav-module" sec:authorize="hasRole('ADMIN')">
+                    <details class="cms-nav-group" name="cms-modules" data-nav-module="system" th:open="${p.startsWith('/swagger-ui.html') or p.startsWith('/actuator/health')}">
+                        <summary class="cms-nav-summary">
+                            <i class="bi bi-gear" aria-hidden="true"></i><span th:text="#{admin.sidebar.developerSystem}"></span>
+                            <i class="bi bi-chevron-down cms-nav-chevron" aria-hidden="true"></i>
+                        </summary>
+                        <ul class="cms-nav-children">
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a class="cms-nav-link" th:href="@{/swagger-ui.html}" th:classappend="${p.startsWith('/swagger-ui.html')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/swagger-ui.html')) ? 'page' : null}" target="_blank" rel="noopener">
+                                    <i class="bi bi-file-earmark-code" aria-hidden="true"></i><span th:text="#{admin.nav.swagger}"></span>
+                                </a>
+                            </li>
+                            <li class="cms-nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a class="cms-nav-link" th:href="@{/actuator/health}" th:classappend="${p.startsWith('/actuator/health')} ? 'active'"
+                                   th:attr="aria-current=${(p.startsWith('/actuator/health')) ? 'page' : null}" target="_blank" rel="noopener">
+                                    <i class="bi bi-heart-pulse" aria-hidden="true"></i><span th:text="#{admin.nav.health}"></span>
+                                </a>
+                            </li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

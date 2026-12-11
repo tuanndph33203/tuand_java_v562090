@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{admin/layouts/main :: layout(#{support.title},~{::#support-page},~{})}">
+<body><section id="support-page">
+  <h3 class="mb-4" th:text="#{support.title}"></h3>
+  <nav class="d-flex flex-wrap gap-2 mb-4" th:aria-label="#{ops.status}">
+    <a th:each="filter : ${ {'ACTIVE','ALL','DONE'} }" class="btn btn-outline-primary"
+       th:classappend="${selectedStatus.name()==filter} ? 'active'"
+       th:href="@{/admin/receptionist/support(status=${filter})}" th:text="#{${'support.'+filter}}"></a>
+  </nav>
+  <div class="card card-body">
+    <p th:if="${results.items.isEmpty()}" th:text="#{support.empty}"></p>
+    <div class="table-responsive" th:unless="${results.items.isEmpty()}">
+      <table class="table align-middle mb-0">
+        <thead><tr><th th:text="#{support.subject}"></th><th th:text="#{support.customer}"></th>
+          <th th:text="#{support.category}"></th><th th:text="#{support.priority}"></th>
+          <th th:text="#{ops.status}"></th><th th:text="#{support.updated}"></th></tr></thead>
+        <tbody><tr th:each="ticket : ${results.items}">
+          <td><a th:href="@{/admin/receptionist/support/{id}(id=${ticket.id})}" th:text="${ticket.subject}"></a>
+            <small class="d-block text-muted" th:text="${ticket.ticketCode}"></small></td>
+          <td th:text="${ticket.customerName}"></td>
+          <td th:text="#{${'support.'+ticket.category}}"></td>
+          <td th:text="#{${'support.'+ticket.priority}}"></td>
+          <td th:text="#{${'support.'+ticket.status}}"></td>
+          <td><time th:datetime="${ticket.updatedAt}" th:text="${ticket.updatedAt}"></time></td>
+        </tr></tbody>
+      </table>
+    </div>
+    <div class="d-flex gap-2 mt-3" th:if="${results.totalPages > 1}">
+      <a class="btn btn-light" th:each="number : ${ {results.page-1,results.page+1} }"
+         th:if="${number >= 0 and number < results.totalPages}"
+         th:href="@{/admin/receptionist/support(status=${selectedStatus},page=${number})}" th:text="${number+1}"></a>
+    </div>
+  </div>
+</section></body>
+</html>

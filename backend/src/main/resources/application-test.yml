@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:test_base_db;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=VALUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    root: WARN
+    com.example.hotelmanagement: INFO
+
+app:
+  booking:
+    sandbox-enabled: ${BOOKING_SANDBOX_ENABLED:true}
+  guest-mail:
+    worker-enabled: false
+  reception:
+    notifications-enabled: false
+  hotel:
+    calendar-enabled: false
+    inventory-days: 30
+  identity:
+    encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  jwt:
+    allow-ephemeral-dev-key: true
+    access-expiration-seconds: 900
+    refresh-expiration-seconds: 604800
+  cors:
+    allowed-origins: http://example.test
+  openapi:
+    public-access: true
+  seed:
+    admin:
+      enabled: false
